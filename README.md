@@ -1,7 +1,7 @@
 # guanzhushou 管住手 · 波段纪律教练（WorkBuddy Skill）
 
 > 一个帮"管不住手的人"执行交易纪律的 WorkBuddy 技能。
-> 姊妹项目：[swing-discipline](https://github.com/YOUR_NAME/swing-discipline)（自动化推送版，部署在自己的服务器上）。
+> 姊妹项目：[swing-discipline](https://github.com/kejijiangxiang/swing-discipline)（自动化推送版，部署在自己的服务器上）。
 
 ## 这是什么
 
