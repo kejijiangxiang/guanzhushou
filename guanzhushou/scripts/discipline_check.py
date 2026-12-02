@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""管住手 · 7条门槛计算器
+"""管住手 · 7条纪律自检清单计算器
 
 用法（示例）:
   python discipline_check.py --price 14.10 --ma20 14.99 --low60 13.32 \
@@ -10,7 +10,7 @@
       --vol-ratio 1.1 --amount-wan 61000 --risk-day 无 --plan yes
 
 所有价格单位为元；主力净额单位为万元（流出为负）。
-缺数据的门槛标 [?]——7条门槛是 AND 逻辑，缺一条都不买。
+缺数据的条目标 [?]——7条纪律是 AND 逻辑，缺一条都不算通过。
 """
 import argparse
 import sys
@@ -66,7 +66,7 @@ def main():
             mark = "? 缺数据"
         rows.append((name, mark, detail))
 
-    add("1 距MA20≤0%", dev20 <= GATE["max_dev20"], "现价距MA20 %+.1f%%（只在均线之下买）" % dev20)
+    add("1 距MA20≤0%", dev20 <= GATE["max_dev20"], "现价距MA20 %+.1f%%（自定纪律：只在均线之下）" % dev20)
     lo, hi = GATE["low_band"]
     ok2 = lo <= from_low < hi
     detail2 = "距60日低 %+.1f%%（区间 %g%%~%g%%）" % (from_low, lo, hi)
@@ -102,10 +102,10 @@ def main():
 
     plan_ok = a.plan.strip().lower() == "yes"
     add("7 买前写死计划", plan_ok if a.plan else None,
-        "写死=买入价/止损价/目标价/仓位四样，写不出来就不买")
+        "写死=触发价/止损价/目标价/仓位四样，写不出来就不通过自检")
 
     print("=" * 62)
-    print("管住手 · 7条门槛纪律检查")
+    print("管住手 · 7条纪律自检（行为核对，非买卖建议）")
     print("=" * 62)
     passed = 0
     unknown = 0
@@ -116,11 +116,11 @@ def main():
         elif mark == "? 缺数据":
             unknown += 1
     print("-" * 62)
-    print("结论：%d/7 过，%d 条缺数据" % (passed, unknown))
+    print("结论：%d/7 条纪律自检通过，%d 条缺数据" % (passed, unknown))
     if passed == 7:
-        print("✅ 全过。但全过≠必买：每日限1笔、仓位≤10~20%、9:25-9:35情绪时段不下单。")
+        print("✅ 自检全过（未违反自定纪律）。注意：这不构成买入建议，决策请自负。")
     else:
-        print("❌ 不买。7条是AND逻辑——缺一条都是0，没有'差不多可以'。")
+        print("❌ 纪律未通过。7条是AND逻辑——缺一条都不算通过，没有'差不多'。")
         print("   记住：不成交=纪律执行到位，不是错过。管住手。")
 
 
