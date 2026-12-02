@@ -1,6 +1,11 @@
 ---
 name: guanzhushou
+version: 1.0.0
+display_name: 管住手 · 交易纪律自检
+display_name_en: Guanzhushou - Trading Discipline Checker
 description: 交易纪律自检与冲动情绪管理工具（管住手）。当用户出现追涨冲动、后悔没买、想加仓摊薄、套牢想扛、被涨停或利好消息刺激想跟风等情绪化表达，或希望检查自己的交易行为是否符合预设纪律时使用。帮助识别认知偏差、逐条核对纪律清单、记录决策过程、写死自我约束计划。仅做行为自检与自我约束，不提供买卖建议、不推荐个股、不预测涨跌。触发词：追不追、可惜了、早知道、回本、摊薄、扛单、管住手、纪律检查、冲动、复盘。
+description_zh: 交易纪律自检与冲动情绪管理工具。当用户出现追涨、后悔没买、想加仓摊薄、套牢想扛等情绪化表达时使用，帮助识别认知偏差、核对自定纪律清单、记录决策过程。仅做行为自检，不提供买卖建议、不推荐个股、不预测涨跌。
+description_en: A trading discipline and impulse-control self-check tool. Use when the user shows FOMO, regret over missed trades, urges to average down, or other emotional trading impulses. Helps identify cognitive biases, check compliance with self-defined discipline rules, and log decisions. Behavior self-check only - no buy/sell advice, no stock recommendations, no price forecasts.
 agent_created: true
 ---
 
